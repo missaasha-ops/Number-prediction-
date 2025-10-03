@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Prediction Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+      padding: 50px;
+    }
+
+    #color-box {
+      width: 200px;
+      height: 200px;
+      margin: 20px auto;
+      border-radius: 10px;
+      border: 3px solid #333;
+    }
+
+    .option {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      background-color: #fff;
+      border: 2px solid #333;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .option:hover {
+      background-color: #ddd;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Guess the Color!</h1>
+  <div id="color-box"></div>
+
+  <div>
+    <button class="option" onclick="checkAnswer(this)"></button>
+    <button class="option" onclick="checkAnswer(this)"></button>
+    <button class="option" onclick="checkAnswer(this)"></button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    let correctColor = '';
+
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function generateGame() {
+      correctColor = getRandomColor();
+      document.getElementById("color-box").style.backgroundColor = correctColor;
+
+      const options = document.querySelectorAll(".option");
+      const correctIndex = Math.floor(Math.random() * options.length);
+
+      options.forEach((btn, index) => {
+        if (index === correctIndex) {
+          btn.textContent = correctColor;
+        } else {
+          let randomColor;
+          do {
+            randomColor = getRandomColor();
+          } while (randomColor === correctColor);
+          btn.textContent = randomColor;
+        }
+      });
+
+      document.getElementById("result").textContent = "";
+    }
+
+    function checkAnswer(button) {
+      if (button.textContent === correctColor) {
+        document.getElementById("result").textContent = "✅ Correct!";
+      } else {
+        document.getElementById("result").textContent = "❌ Wrong! Try again.";
+      }
+      setTimeout(generateGame, 1000);
+    }
+
+    // Start the game
+    generateGame();
+  </script>
+
+</body>
+</html>
